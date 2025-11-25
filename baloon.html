@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathing Buddy Exercise 🧸</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            line-height: 1.6;
+            text-align: center;
+            background-color: #f0f7ff;
+            margin: 0;
+            padding: 0;
+            color: #444;
+        }
+
+        .container {
+            margin: 30px auto;
+            max-width: 600px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease;
+        }
+
+        h1 {
+            color: #ff5733;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .balloon {
+            width: 150px;
+            height: 200px;
+            background-color: #ff5733;
+            border-radius: 50%;
+            margin: 20px auto;
+            transition: transform 3s ease-in-out;
+            position: relative;
+        }
+
+        .instructions {
+            font-size: 1.2em;
+            margin-top: 20px;
+            color: #444;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.5em;
+            margin-top: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .timer {
+            font-size: 2em;
+            margin-top: 20px;
+            color: #4eff3e;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .balloon-img {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎈 Balloon Breathing Game</h1>
+        <p>Imagine your belly is a balloon. Breathe in to inflate it, breathe out to deflate it.</p>
+        <p class="instructions">Let’s play and breathe! Best for ages 4-8. Follow along with the balloon and let’s see how big you can make it!</p>
+        
+        <!-- Balloon div with a fun image -->
+        <div class="balloon" id="balloon">
+        </div>
+        
+        <!-- Buttons and Timer -->
+        <div class="activity-section">
+            <button onclick="startBreathing()">Try it now! 🎈</button>
+            <div class="timer" id="timer">02:00</div>
+        </div>
+
+        <div class="emoji">
+            💨💖 Let's Breathe Together! 💖💨
+        </div>
+    </div>
+
+    <script>
+        let timerInterval;
+        let seconds = 120; // Timer starts at 2 minutes
+
+        function startBreathing() {
+            // Start the animation for breathing in and out
+            let balloon = document.getElementById("balloon");
+            let timerDisplay = document.getElementById("timer");
+
+            // Start the timer
+            timerInterval = setInterval(function() {
+                if (seconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.innerText = "🎉 Time's up! You did great! 🎉";
+                    return;
+                }
+
+                seconds--;
+                let minutes = Math.floor(seconds / 60);
+                let remainingSeconds = seconds % 60;
+                timerDisplay.innerText = `${minutes < 10 ? '0' + minutes : minutes}:${remainingSeconds < 10 ? '0' + remainingSeconds : remainingSeconds}`;
+            }, 1000);
+
+            // Balloon animation for breathing in and out
+            setInterval(function() {
+                balloon.style.transform = 'scale(1.2)'; // Inflate balloon
+                setTimeout(() => {
+                    balloon.style.transform = 'scale(1)'; // Deflate balloon
+                }, 3000); // 3 seconds for each breath cycle
+            }, 6000); // Cycle every 6 seconds (3 seconds for inhale, 3 seconds for exhale)
+        }
+    </script>
+
+</body>
+</html>

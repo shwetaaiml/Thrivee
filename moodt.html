@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Tracker</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const moodCategories = [
+        { id: "happy", label: "Happy", icon: "😊" },
+        { id: "excited", label: "Excited", icon: "🎉" },
+        { id: "calm", label: "Calm", icon: "😌" },
+        { id: "tired", label: "Tired", icon: "😴" },
+        { id: "anxious", label: "Anxious", icon: "😰" },
+        { id: "sad", label: "Sad", icon: "😢" },
+        { id: "angry", label: "Angry", icon: "😠" },
+        { id: "neutral", label: "Neutral", icon: "😐" },
+      ];
+
+      let moodData = JSON.parse(localStorage.getItem("moodData")) || [];
+      const moodForm = document.getElementById("moodForm");
+      const moodRange = document.getElementById("moodRange");
+      const moodLabel = document.getElementById("moodLabel");
+      const categoryContainer = document.getElementById("categoryContainer");
+      const moodHistory = document.getElementById("moodHistory");
+      const chartContainer = document.getElementById("chartContainer");
+
+      let currentMood = {
+        mood: 5,
+        categories: [],
+        timestamp: new Date().toISOString(),
+      };
+
+      function updateMoodLabel() {
+        const labels = {
+          1: "Very Bad",
+          2: "Bad",
+          3: "Neutral",
+          4: "Good",
+          5: "Very Good",
+        };
+        moodLabel.textContent = labels[moodRange.value];
+      }
+
+      function handleCategoryToggle(categoryId) {
+        if (currentMood.categories.includes(categoryId)) {
+          currentMood.categories = currentMood.categories.filter(
+            (id) => id !== categoryId
+          );
+        } else {
+          currentMood.categories.push(categoryId);
+        }
+        renderCategories();
+      }
+
+      function renderCategories() {
+        categoryContainer.innerHTML = "";
+        moodCategories.forEach((category) => {
+          const isActive = currentMood.categories.includes(category.id);
+          const button = document.createElement("button");
+          button.className = `btn ${
+            isActive ? "btn-primary" : "btn-outline-secondary"
+          } d-flex align-items-center`;
+          button.type = "button";
+          button.innerHTML = `<span class="me-2">${category.icon}</span>${category.label}`;
+          button.onclick = () => handleCategoryToggle(category.id);
+          categoryContainer.appendChild(button);
+        });
+      }
+
+      function renderMoodHistory() {
+        moodHistory.innerHTML = "";
+        const recentMoods = [...moodData].reverse().slice(0, 5);
+        recentMoods.forEach((entry) => {
+          const entryDiv = document.createElement("div");
+          entryDiv.className = "border p-3 rounded mb-3";
+          entryDiv.innerHTML = `
+            <div class="d-flex justify-content-between mb-2">
+              <small>${new Date(entry.timestamp).toLocaleDateString()}</small>
+              <small>${new Date(entry.timestamp).toLocaleTimeString()}</small>
+            </div>
+            <p class="mb-1"><strong>Mood:</strong> ${getMoodLabel(entry.mood)}</p>
+            <p class="mb-0"><strong>Categories:</strong> ${entry.categories
+              .map(
+                (id) =>
+                  `${moodCategories.find((c) => c.id === id)?.icon} ${
+                    moodCategories.find((c) => c.id === id)?.label
+                  }`
+              )
+              .join(", ")}</p>
+          `;
+          moodHistory.appendChild(entryDiv);
+        });
+      }
+
+      function getMoodLabel(value) {
+        const labels = {
+          1: "Very Bad",
+          2: "Bad",
+          3: "Neutral",
+          4: "Good",
+          5: "Very Good",
+        };
+        return labels[value];
+      }
+
+      moodForm.onsubmit = function (e) {
+        e.preventDefault();
+        if (currentMood.categories.length === 0) {
+          alert("Please select at least one mood category.");
+          return;
+        }
+        currentMood.timestamp = new Date().toISOString();
+        moodData.push(currentMood);
+        localStorage.setItem("moodData", JSON.stringify(moodData));
+        currentMood = {
+          mood: 5,
+          categories: [],
+          timestamp: new Date().toISOString(),
+        };
+        moodRange.value = 5;
+        updateMoodLabel();
+        renderCategories();
+        renderMoodHistory();
+      };
+
+      moodRange.oninput = function () {
+        currentMood.mood = parseInt(moodRange.value, 10);
+        updateMoodLabel();
+      };
+
+      updateMoodLabel();
+      renderCategories();
+      renderMoodHistory();
+    });
+  </script>
+</head>
+<body class="bg-light py-5">
+  <div class="container">
+    <h1 class="text-center mb-4">Mood Tracker</h1>
+    <!-- Mood Tracker Form -->
+    <div class="card mb-4">
+      <div class="card-header">Log Your Mood</div>
+      <div class="card-body">
+        <form id="moodForm">
+          <div class="mb-3">
+            <label for="moodRange" class="form-label">How are you feeling? (1-5)</label>
+            <input type="range" class="form-range" id="moodRange" min="1" max="5" value="5">
+            <div class="text-center" id="moodLabel">Very Good</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Select Mood Categories</label>
+            <div id="categoryContainer" class="d-grid gap-2"></div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Log Mood</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Recent Mood Entries -->
+    <div class="card mb-4">
+      <div class="card-header">Recent Entries</div>
+      <div class="card-body" id="moodHistory"></div>
+    </div>
+  </div>
+</body>
+</html>

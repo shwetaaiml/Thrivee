@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breathing Buddy Exercise 🧸</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #2e8b57;
+    }
+    .breathing-container {
+      margin-top: 30px;
+      position: relative;
+      display: inline-block;
+      width: 200px;
+      height: 200px;
+    }
+    .stuffed-animal {
+      background-image: url(sq.avif); /* Replace with your stuffed animal image */
+      background-size: cover;
+      width: 150px;
+      height: 150px;
+      position: absolute;
+      bottom: 0;
+      transition: bottom 4s ease-in-out;
+    }
+    .instructions {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #2e8b57;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .button:hover {
+      background-color: #3cb371;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Breathing Buddy Exercise 🧸</h1>
+  <p>Perfect for everyone! Lie down and place a stuffed animal on your belly. Watch it rise and fall as you breathe.</p>
+  
+  <div class="breathing-container">
+    <div class="stuffed-animal" id="stuffed-animal"></div>
+  </div>
+
+  <div class="instructions">
+    <p>Try it now:</p>
+    <p><strong>⬜ Square Breathing</strong></p>
+    <p>Breathe in for 4, hold for 4, out for 4, hold for 4. Follow the square pattern.</p>
+    <p><strong>Best for ages 8+</strong></p>
+  </div>
+
+  <button class="button" id="start-btn">Start Breathing Exercise</button>
+
+  <script>
+    let stuffedAnimal = document.getElementById('stuffed-animal');
+    let startBtn = document.getElementById('start-btn');
+    let breathingState = 0; // 0 = inhale, 1 = hold, 2 = exhale, 3 = hold
+
+    function startBreathing() {
+      startBtn.disabled = true;
+      breathingState = 0;
+      breathingCycle();
+    }
+
+    function breathingCycle() {
+      switch (breathingState) {
+        case 0: // Inhale
+          stuffedAnimal.style.transition = "bottom 4s ease-in-out";
+          stuffedAnimal.style.bottom = '100px';
+          setTimeout(() => {
+            breathingState = 1;
+            breathingCycle();
+          }, 4000);
+          break;
+        case 1: // Hold
+          setTimeout(() => {
+            breathingState = 2;
+            breathingCycle();
+          }, 4000);
+          break;
+        case 2: // Exhale
+          stuffedAnimal.style.transition = "bottom 4s ease-in-out";
+          stuffedAnimal.style.bottom = '0';
+          setTimeout(() => {
+            breathingState = 3;
+            breathingCycle();
+          }, 4000);
+          break;
+        case 3: // Hold
+          setTimeout(() => {
+            breathingState = 0;
+            breathingCycle();
+          }, 4000);
+          break;
+      }
+    }
+
+    startBtn.addEventListener('click', startBreathing);
+  </script>
+
+</body>
+</html>

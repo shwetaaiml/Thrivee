@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindfulness Exercises for All Ages</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background-color: #f0f7ff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+
+        .left-column {
+            flex: 2;
+            margin-right: 20px;
+            width: 60%;
+        }
+
+        .right-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .exercise-card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .video-container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .activity-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #e6f3ff;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .timer {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .breathing-choice {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .breathing-choice:hover {
+            transform: scale(1.05);
+        }
+
+        .breathing-choices {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            width: 100%;
+        }
+
+        iframe {
+            width: 100%;
+            max-width: 600px;
+            height: 315px;
+            border-radius: 10px;
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .left-column {
+                width: 100%;
+                margin-right: 0;
+            }
+
+            .right-column {
+                width: 100%;
+                margin-top: 20px;
+            }
+
+            .breathing-choice {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🌟 Mindfulness Exercises for Everyone 🌟</h1>
+        <p>Welcome to your mindfulness journey! These exercises are perfect for both children and adults.</p>
+    </div>
+
+    <div class="container">
+        <!-- Left Column (Main content with exercises) -->
+        <div class="left-column">
+            <!-- Exercise 1 -->
+            <div class="exercise-card">
+                <h2>1. Breathing Buddy Exercise 🧸</h2>
+                <p>Perfect for everyone! Lie down and place a stuffed animal on your belly. Watch it rise and fall as you breathe.</p>
+                <h3>Try it now</h3>
+                <div class="breathing-choices">
+                    <div class="breathing-choice" onclick="selectBreathing(this, 'balloon')">
+                        <h3>🎈 Balloon Breathing</h3>
+                        <p>Imagine your belly is a balloon. Breathe in to inflate it, breathe out to deflate it.</p>
+                        <a href="baloon.html">
+                            <button>Try it now</button>
+                        </a>
+                    </div>
+                    <div class="breathing-choice" onclick="selectBreathing(this, 'square')">
+                        <h3>⬜ Square Breathing</h3>
+                        <p>Breathe in for 4, hold for 4, out for 4, hold for 4. Follow the square pattern.</p>
+                        <a href="square.html">
+                            <button>Try it now</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="exercise-card">
+                <h2>2. Rainbow Walk 🌈</h2>
+                <p>Go for a mindful walk and try to find something of each color of the rainbow. This helps focus the mind on the present moment.</p>
+                <a href="rb.html">
+                    <button>Try it now</button>
+                </a>
+            </div>
+
+           
+        </div>
+
+        <!-- Right Column (Meditation Video) -->
+        <div class="right-column">
+            <!-- Meditation Video -->
+            <div class="video-container">
+                <iframe src="videoplayback.mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <p>Guided Breathing Buddy Exercise</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple functionality to show an alert when a button is clicked
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', () => {
+                console.log('Exercise started');
+            });
+        });
+    </script>
+</body>
+</html>

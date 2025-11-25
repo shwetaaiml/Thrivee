@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Digital Journal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        
+        .journal-section, .resources-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .entry-form {
+            margin-bottom: 20px;
+        }
+        
+        .entry-form textarea {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+        }
+        
+        .mood-selector {
+            margin: 10px 0;
+        }
+        
+        .entry-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .entry {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+        
+        .resource-link {
+            display: block;
+            padding: 10px;
+            margin: 5px 0;
+            background: #f0f0f0;
+            border-radius: 5px;
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .resource-link:hover {
+            background: #e0e0e0;
+        }
+        
+        .tags {
+            margin: 10px 0;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #e0e0e0;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin-right: 5px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="journal-section">
+            <h1>My Journal</h1>
+            <div class="entry-form">
+                <textarea id="journalEntry" placeholder="Write your thoughts here..."></textarea>
+                <div class="mood-selector">
+                    <label for="mood">How are you feeling?</label>
+                    <select id="mood">
+                        <option value="happy">😊 Happy</option>
+                        <option value="neutral">😐 Neutral</option>
+                        <option value="sad">😢 Sad</option>
+                        <option value="excited">🎉 Excited</option>
+                        <option value="anxious">😰 Anxious</option>
+                    </select>
+                </div>
+                <div class="tags">
+                    <input type="text" id="tagInput" placeholder="Add tags (comma-separated)">
+                </div>
+                <button onclick="saveEntry()">Save Entry</button>
+            </div>
+            <div class="entry-list" id="entryList">
+                <!-- Entries will be added here dynamically -->
+            </div>
+        </div>
+        
+        <div class="resources-section">
+            <h2>Helpful Resources</h2>
+            <div class="resource-category">
+                <h3>Mental Wellness</h3>
+                <a href="artMF.html" class="resource-link">Understanding Mindfulness</a>
+                <a href="artDM.html" class="resource-link">Daily Meditation Guide</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function saveEntry() {
+            const entryText = document.getElementById('journalEntry').value;
+            const mood = document.getElementById('mood').value;
+            const tags = document.getElementById('tagInput').value
+                .split(',')
+                .map(tag => tag.trim())
+                .filter(tag => tag);
+            
+            if (!entryText.trim()) return;
+            
+            const entry = document.createElement('div');
+            entry.className = 'entry';
+            
+            const now = new Date();
+            const header = document.createElement('div');
+            header.className = 'entry-header';
+            header.innerHTML = `
+                <span>${now.toLocaleDateString()} ${now.toLocaleTimeString()}</span>
+                <span>${getMoodEmoji(mood)}</span>
+            `;
+            
+            const content = document.createElement('div');
+            content.textContent = entryText;
+            
+            const tagsElement = document.createElement('div');
+            tagsElement.className = 'tags';
+            tagsElement.innerHTML = tags.map(tag => <span class="tag">${tag}</span>).join('');
+            
+            entry.appendChild(header);
+            entry.appendChild(content);
+            if (tags.length) entry.appendChild(tagsElement);
+            
+            document.getElementById('entryList').prepend(entry);
+            
+            // Clear the form
+            document.getElementById('journalEntry').value = '';
+            document.getElementById('tagInput').value = '';
+        }
+        
+        function getMoodEmoji(mood) {
+            const moods = {
+                'happy': '😊',
+                'neutral': '😐',
+                'sad': '😢',
+                'excited': '🎉',
+                'anxious': '😰'
+            };
+            return moods[mood] || '😊';
+        }
+
+        // Load any saved entries from localStorage
+        document.addEventListener('DOMContentLoaded', () => {
+            // This is where you would typically load saved entries
+            // For this demo, we'll add a sample entry
+            const sampleEntry = {
+                text: "Welcome to your journal! Start writing your thoughts...",
+                mood: "happy",
+                tags: ["welcome", "first-entry"],
+                date: new Date()
+            };
+            
+            const entry = document.createElement('div');
+            entry.className = 'entry';
+            entry.innerHTML = `
+                <div class="entry-header">
+                    <span>${sampleEntry.date.toLocaleDateString()} ${sampleEntry.date.toLocaleTimeString()}</span>
+                    <span>${getMoodEmoji(sampleEntry.mood)}</span>
+                </div>
+                <div>${sampleEntry.text}</div>
+                <div class="tags">
+                    ${sampleEntry.tags.map(tag => <span class="tag">${tag}</span>).join('')}
+                </div>
+            `;
+            
+            document.getElementById('entryList').appendChild(entry);
+        });
+    </script>
+</body>
+</html>

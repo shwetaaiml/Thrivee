@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mindful Walk Game 🌈</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #4b8b3b;
+    }
+    .game-container {
+      margin-top: 20px;
+    }
+    .color-item {
+      padding: 10px;
+      margin: 10px;
+      font-size: 18px;
+      border: 2px solid #ddd;
+      display: inline-block;
+      border-radius: 5px;
+      width: 200px;
+      background-color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .color-item:hover {
+      background-color: #f0f8ff;
+    }
+    .found {
+      background-color: #90ee90;
+    }
+    .button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #4b8b3b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .button:hover {
+      background-color: #66c966;
+    }
+    .instructions {
+      font-size: 18px;
+      margin-top: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Go for a Mindful Walk 🌈</h1>
+  <p>Focus your mind on the present moment. Can you find something of each color of the rainbow during your walk?</p>
+
+  <div class="instructions">
+    <p><strong>Red:</strong> Can you find a flower or a car?</p>
+    <p><strong>Orange:</strong> Maybe a leaf or a sign?</p>
+    <p><strong>Yellow:</strong> Look for dandelions or street lines.</p>
+    <p><strong>Green:</strong> Trees and grass are everywhere!</p>
+    <p><strong>Blue:</strong> Look up at the sky.</p>
+    <p><strong>Purple:</strong> Search for flowers or decorations.</p>
+  </div>
+
+  <div class="game-container">
+    <div class="color-item" id="red" onclick="markFound('red')">Red</div>
+    <div class="color-item" id="orange" onclick="markFound('orange')">Orange</div>
+    <div class="color-item" id="yellow" onclick="markFound('yellow')">Yellow</div>
+    <div class="color-item" id="green" onclick="markFound('green')">Green</div>
+    <div class="color-item" id="blue" onclick="markFound('blue')">Blue</div>
+    <div class="color-item" id="purple" onclick="markFound('purple')">Purple</div>
+  </div>
+
+  <button class="button" id="start-btn" onclick="startGame()">Start Mindful Walk</button>
+
+  <script>
+    let colorsFound = {
+      red: false,
+      orange: false,
+      yellow: false,
+      green: false,
+      blue: false,
+      purple: false
+    };
+
+    function markFound(color) {
+      if (!colorsFound[color]) {
+        colorsFound[color] = true;
+        document.getElementById(color).classList.add('found');
+        alert(`You found something ${color}! Keep going!`);
+      }
+    }
+
+    function startGame() {
+      document.getElementById('start-btn').disabled = true;
+      alert('Start your mindful walk! Look for things of each color.');
+    }
+  </script>
+
+</body>
+</html>
